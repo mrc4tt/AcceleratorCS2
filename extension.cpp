@@ -71,6 +71,7 @@ std::string g_UserId;
 bool g_UploadCrashDumps = false;
 bool g_IgnoreShutdownCrashes = true;
 bool g_IgnoreFatalErrors = true;
+bool g_ShowLastCrashOnStartup = false;
 
 // Crash-loop guard: once this many dumps were written within the window, stop writing new ones.
 // 0 in either value disables the guard.
@@ -2037,7 +2038,8 @@ void DumpMaintenanceThread()
 	{
 		RepairIncompleteMetadata();
 		AddMissingSummaries();
-		ShowLatestSummary();
+		if (g_ShowLastCrashOnStartup)
+			ShowLatestSummary();
 	}
 	catch (const std::exception& e)
 	{
@@ -2179,6 +2181,11 @@ void LoadConfig()
 			g_IgnoreFatalErrors = config["IgnoreFatalErrors"].get<bool>();
 		}
 
+		// true: the summary of the newest report is printed to the console once on the next start.
+		if (config.contains("ShowLastCrashOnStartup") && config["ShowLastCrashOnStartup"].is_boolean()) {
+			g_ShowLastCrashOnStartup = config["ShowLastCrashOnStartup"].get<bool>();
+		}
+
 		if (config.contains("CrashLoopMaxDumps") && config["CrashLoopMaxDumps"].is_number_integer()) {
 			g_CrashLoopMaxDumps = std::clamp(config["CrashLoopMaxDumps"].get<int>(), 0, kMaxRecentDumps);
 		}
@@ -2199,6 +2206,7 @@ void LoadConfig()
 		config["UploadCrashDumps"] = false;
 		config["IgnoreShutdownCrashes"] = true;
 		config["IgnoreFatalErrors"] = true;
+		config["ShowLastCrashOnStartup"] = false;
 		config["CrashLoopMaxDumps"] = 5;
 		config["CrashLoopWindowMinutes"] = 10;
 

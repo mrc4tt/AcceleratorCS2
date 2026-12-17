@@ -3,6 +3,7 @@
   "UploadCrashDumps": false,
   "IgnoreShutdownCrashes": true,
   "IgnoreFatalErrors": true,
+  "ShowLastCrashOnStartup": false,
   "CrashLoopMaxDumps": 5,
   "CrashLoopWindowMinutes": 10
 }

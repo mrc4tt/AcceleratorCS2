@@ -12,12 +12,13 @@ The configuration file is located at `AcceleratorCS2/config.json`.
 | `UploadCrashDumps` | `false` | Upload dumps to Throttle at startup. When `false`, dumps are only kept in `addons/AcceleratorCS2/dumps`. |
 | `IgnoreShutdownCrashes` | `true` | Don't write a dump for crashes that happen after the server was told to stop (`quit`, `SIGTERM` from `docker stop`/Pterodactyl, Ctrl+C). These are teardown crashes, not real ones. |
 | `IgnoreFatalErrors` | `true` | Don't write a minidump when the engine stops itself on purpose after a fatal error (e.g. `Error reading from loaded packed store` from a broken workshop VPK, or `Failed to update networkable loadout` from a spoofed SteamID). The engine still exits, since it can't continue after a fatal error. A `fatal-<unixtime>.txt` report with the context and a crash summary is written instead. |
+| `ShowLastCrashOnStartup` | `false` | Print the crash summary of the newest report to the console once on the next server start, together with how many reports in the dumps folder have the same cause. |
 | `CrashLoopMaxDumps` | `5` | Stop writing new dumps once this many were written within `CrashLoopWindowMinutes`, so a crash-looping server doesn't fill the disk. `0` disables. |
 | `CrashLoopWindowMinutes` | `10` | Window used by `CrashLoopMaxDumps`. |
 
 ## Crash summary
 
-Every report starts with a `CRASH SUMMARY` block written for server owners: the likely cause (a plugin, a native module, or not a plugin at all), how sure it is, what happened in plain words, the evidence, and what to do. It is also printed to the console when the crash happens, and once more on the next server start together with how many reports in the dumps folder have the same cause.
+Every report starts with a `CRASH SUMMARY` block written for server owners: the likely cause (a plugin, a native module, or not a plugin at all), how sure it is, what happened in plain words, the evidence, and what to do. It is also printed to the console when the crash happens, and, with `ShowLastCrashOnStartup` enabled, once more on the next server start together with how many reports in the dumps folder have the same cause.
 
 ```
 ================ CRASH SUMMARY ================
