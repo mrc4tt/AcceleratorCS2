@@ -2452,7 +2452,7 @@ const char* AcceleratorCS2::GetLicense()
 
 const char* AcceleratorCS2::GetVersion()
 {
-	return "3.11";
+	return "3.12";
 }
 
 const char* AcceleratorCS2::GetDate()
